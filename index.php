@@ -108,7 +108,7 @@ $portfolios = $stmt->fetchAll();
                 <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1000">
                     <h6 class="text-info text-uppercase fw-bold mb-2">Tentang Pengembang</h6>
                     <h2 class="fw-bold mb-4 display-6">Membangun Digital Dengan Passion</h2>
-                    <p class="text-muted fs-5">Halo, saya Adi. Seorang mahasiswa Teknik Informatika dan Web Developer Freelance yang berdomisili di Dompu. Saya memiliki passion mendalam terhadap perancangan sistem informasi modern, mulai dari Company Profile hingga Sistem Pengelolaan Manajemen yang kompleks.</p>
+                    <p class="text-muted fs-5">Halo, saya Riyandi. Seorang mahasiswa Teknik Informatika dan Web Developer Freelance yang berdomisili di Dompu. Saya memiliki passion mendalam terhadap perancangan sistem informasi modern, mulai dari Company Profile hingga Sistem Pengelolaan Manajemen yang kompleks.</p>
                     <ul class="list-unstyled mt-4 fs-6 text-muted">
                         <li class="mb-3"><i class="fas fa-check-circle text-info me-2"></i> Desain Responsif & Premium</li>
                         <li class="mb-3"><i class="fas fa-check-circle text-info me-2"></i> Kode Bersih & Terstruktur (Clean Code)</li>
@@ -153,6 +153,7 @@ $portfolios = $stmt->fetchAll();
             </div>
         </div>
     </section>
+
 
     <section id="portfolio" class="py-5 bg-body-tertiary">
         <div class="container" data-aos="fade-up">
