@@ -30,7 +30,8 @@ $data = $stmt->fetchAll();
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <title>Kelola Portofolio</title>
+    <title>Kelola Portofolio | yongz.Dev Admin</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230f172a%22/><text x=%2250%22 y=%2266%22 font-size=%2258%22 font-family=%22Arial, sans-serif%22 font-weight=%22bold%22 fill=%22%230dcaf0%22 text-anchor=%22middle%22>y</text></svg>">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
 </head>
@@ -62,7 +63,9 @@ $data = $stmt->fetchAll();
                             <td><?= htmlspecialchars($row['title']) ?></td>
                             <td><span class="badge bg-info"><?= htmlspecialchars($row['tech']) ?></span></td>
                             <td>
-                                <a href="?delete=<?= $row['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Yakin hapus?')">Hapus</a>
+                                <button type="button" class="btn btn-sm btn-danger btn-delete"
+                                        data-id="<?= $row['id'] ?>"
+                                        data-title="<?= htmlspecialchars($row['title']) ?>">Hapus</button>
                             </td>
                         </tr>
                         <?php endforeach; ?>
@@ -104,10 +107,41 @@ $data = $stmt->fetchAll();
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         $(document).ready(function() {
             $('#dataTable').DataTable();
         });
+
+        // Konfirmasi hapus pakai SweetAlert2, bukan confirm() bawaan browser
+        document.querySelectorAll('.btn-delete').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const id = this.dataset.id;
+                const title = this.dataset.title;
+                Swal.fire({
+                    title: 'Hapus proyek ini?',
+                    text: '"' + title + '" akan dihapus permanen dan tidak bisa dikembalikan.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc3545',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Ya, hapus',
+                    cancelButtonText: 'Batal'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = '?delete=' + id;
+                    }
+                });
+            });
+        });
+
+        // Notifikasi hasil aksi (tambah/hapus) dari parameter URL
+        <?php if(isset($_GET['success'])): ?>
+        Swal.fire({ icon: 'success', title: 'Berhasil!', text: 'Proyek baru berhasil ditambahkan.', timer: 2500, showConfirmButton: false });
+        <?php endif; ?>
+        <?php if(isset($_GET['deleted'])): ?>
+        Swal.fire({ icon: 'success', title: 'Terhapus', text: 'Proyek berhasil dihapus.', timer: 2000, showConfirmButton: false });
+        <?php endif; ?>
     </script>
 </body>
 </html>
